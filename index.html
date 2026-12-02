@@ -107,9 +107,8 @@ main:has([data-view=home]:not([hidden]))>.wrap>p.center{display:none}
 <section data-view="registration" class="panel wrap" hidden><h2 data-t="reg"></h2><p data-t="regP"></p><a class="btn primary" target="_blank" rel="noopener" href="https://myut.ut.edu.sa/" data-t="portal"></a><a class="btn" target="_blank" rel="noopener" href="https://www.ut.edu.sa/en/deanship-of-admission-and-registration" data-t="dar"></a></section>
 <section data-view="services" class="panel wrap" hidden><h2 data-t="serv"></h2><button data-go="advisor" data-t="adv"></button><button data-go="volunteer" data-t="vol"></button><button data-go="clubs" data-t="clubs"></button><a class="btn" target="_blank" rel="noopener" href="https://www.ut.edu.sa/contact-us/contact-university" data-t="clubC"></a></section>
 <section data-view="calendar" class="panel wrap" hidden>
-<h2 data-t="cal"></h2><p data-t="calP"></p>
-<a class="btn primary" target="_blank" rel="noopener" href="https://myut.ut.edu.sa/ut/ui/guest/academic_calendar/index/academicCalendarIndex.faces" data-t="calA"></a>
-<a class="btn" target="_blank" rel="noopener" href="https://www.ut.edu.sa/study-university/academic-calendar" data-t="calB"></a>
+<h2 data-t="cal"></h2>
+<div id="calbox"></div>
 </section>
 
 <section data-view="plans" class="panel wrap" hidden>
@@ -213,10 +212,14 @@ function setLang(l){
   try{localStorage.setItem('lang',l)}catch(e){}
 }
 function drawer(o){$('app').classList.toggle('open',o);$('shade').hidden=!o;$('menu').setAttribute('aria-expanded',o)}
+let cur='home';
 function go(v){
+  cur=v;
   document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
   document.querySelectorAll('aside [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
-  drawer(false);scrollTo(0,0);
+  drawer(false);
+  if(v==='calendar'){dates('cal');$('calbox').replaceChildren($('log').lastChild)}
+  scrollTo(0,0);
 }
 function say(text,me,view){
   const d=document.createElement('div');d.className='bubble'+(me?' me':'');
@@ -233,15 +236,15 @@ function say(text,me,view){
   $('log').scrollTop=me||!view?$('log').scrollHeight:d.offsetTop-$('log').offsetTop-60;
 }
 function reset(){$('log').textContent='';say(T[lang].welcome)}
-const R=[[/عن دليل|من نحن|about dalil/i,'a_ab','about'],[/تحويل|transfer/i,'a_tr','registration'],[/اختبار|تقويم|موعد|متى|exam|calendar|date/i,'a_cal','calendar'],[/ماد|مقرر.*(ضيف|حذف)|تسجيل المواد|حذف|add|drop|class|regist/i,'a_reg','registration'],[/مرشد|advisor/i,'a_ad','advisor'],[/خطة|خطط|مقرر|ساعات|plan|course|credit/i,'a_pl','plans'],[/نادي|أندية|اندية|club/i,'a_cl','clubs'],[/تطوع|volunt/i,'a_vo','volunteer']];
+const R=[[/^$/,'a_reg','registration'],[/عن دليل|من نحن|about dalil/i,'a_ab','about'],[/تحويل|transfer/i,'a_tr','registration'],[/اختبار|تقويم|موعد|متى|exam|calendar|date/i,'a_cal','calendar'],[/ماد|مقرر.*(ضيف|حذف)|تسجيل المواد|حذف|add|drop|class|regist/i,'a_reg','registration'],[/مرشد|advisor/i,'a_ad','advisor'],[/خطة|خطط|مقرر|ساعات|plan|course|credit/i,'a_pl','plans'],[/نادي|أندية|اندية|club/i,'a_cl','clubs'],[/تطوع|volunt/i,'a_vo','volunteer']];
 function ask(q,v){say(q,true);const k=v?(v==='calendar'&&'cal'):['drop','move','train','wd','final','mid','reg','cal'].find(k=>DATES[k].re.test(q));if(k)return dates(k);const r=v?R.find(x=>x[2]===v):R.find(x=>x[0].test(q));say(T[lang][r?r[1]:'a_no'],false,v||(r?r[2]:'services'))}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const v=b.dataset.go;if(v==='home')return go(v);go('home');ask(b.querySelector('[data-t]')?.textContent||b.textContent,v)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(T[lang][b.dataset.q]));
 $('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q){ask(q);$('q').value=''}};
 $('menu').onclick=()=>drawer(true);$('shade').onclick=()=>drawer(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
 $('new').onclick=()=>{reset();go('home');$('chat').scrollIntoView()};
-$('lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
+$('lang').onclick=()=>{setLang(lang==='ar'?'en':'ar');go(cur)};
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('msg').value);$('status').textContent=T[lang].copied}
   catch(e){$('msg').select();$('status').textContent=T[lang].fail}
