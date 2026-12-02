@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body style="margin:0">
+<title>دليل طالب تبوك</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
+<style>
+/* matches the owner's original: light workspace, dark drawer, mint accents; single light theme */
+:root{color-scheme:light;--bg:#f8f9fb;--card:#fff;--fg:#1c2a44;--green:#213d35;--muted:#546a60;--accent:#315446;--mint:#b9edcc;--hero:#e0efe6;--side:#162d37;--sidefg:#e4eeee;--line:#d9e3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 Arimo,"IBM Plex Sans Arabic",Arial,sans-serif}
+button,input,textarea,.btn{font:inherit;color:inherit}
+button,.btn{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;text-decoration:none}
+:focus-visible{outline:3px solid #4c9a76;outline-offset:2px}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+aside{position:fixed;top:0;bottom:0;inset-inline-start:0;width:260px;background:var(--side);color:var(--sidefg);padding:calc(24px + env(safe-area-inset-top,0px)) 18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:20}
+.logo{display:flex;align-items:center;gap:12px;font-size:1.8rem;font-weight:700;color:#fff}
+.logo i,.chead i{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--mint);color:var(--side)}
+aside p{margin:4px 0 12px;color:#c0d0d2}
+aside h3{margin:16px 8px 4px;font-size:.78rem;letter-spacing:.14em;color:#a3babb;text-transform:uppercase}
+[dir=rtl] aside h3,[dir=rtl] .eyebrow{letter-spacing:0}
+aside button{display:flex;align-items:center;gap:12px;background:transparent;border:0;color:inherit;text-align:start;flex:none}
+aside button.on{background:#2a434b;color:#fff}
+aside .new{justify-content:center;background:var(--mint);color:var(--green);font-weight:700;padding:13px}
+aside footer{margin-top:auto;border-top:1px solid #405961;padding-top:14px;font-size:.88rem}
+#shade{position:fixed;inset:0;background:#0005;z-index:15;border:0;border-radius:0}
+.main{margin-inline-start:260px}
+header{display:flex;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--line);padding-block:12px}
+header,main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header strong{flex:1}#menu{display:none;border:0;font-size:1.3rem}#lang{border-radius:99px}
+main{padding-block:18px 32px}
+.wrap{max-width:720px;margin:auto;display:flex;flex-direction:column;gap:12px}
+.hero{position:relative;background:var(--hero);border-radius:26px;padding:28px 24px;color:var(--green);display:flex;align-items:center;gap:10px}
+.hero>div{flex:1;min-width:0}.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;color:var(--muted)}
+h1{margin:4px 0 8px;font-size:clamp(1.7rem,8vw,2.5rem);line-height:1.25}h2{margin:18px 0 0;font-size:1.35rem}
+.hero p,p{margin:0}.mascot{width:34%;max-width:150px;flex:none}
+.tool{display:flex;align-items:center;gap:18px;text-align:start;border-inline-start:5px solid #4c7865;padding:16px 18px;box-shadow:0 2px 8px #2442360d;color:var(--green)}
+.tool>.ic{color:#4c7865;width:30px;height:30px}.tool span{display:flex;flex-direction:column;min-width:0}.tool small{color:var(--muted);font-size:.9rem}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.topic{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:start;border-radius:18px;padding:14px 12px;line-height:1.45;font-size:.95rem}
+.topic i{display:grid;place-items:center;width:46px;height:46px;border-radius:12px}
+.blue{background:#e8effc;color:#3b66a5}.purple{background:#eeeafa;color:#6a50a3}.amber{background:#fdf1da;color:#8c602c}.green{background:#e0f3e7;color:#2d6b4d}.rose{background:#fbeaee;color:#9c4459}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:14px;overflow:hidden}
+.chead{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}.chead i{width:46px;height:46px}
+.cbody{padding:16px;display:flex;flex-direction:column;gap:10px}
+#log{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto}
+.bubble{background:#f0f4f3;border-radius:16px;padding:12px 16px;align-self:flex-start;max-width:90%}
+.bubble.me{align-self:flex-end;background:var(--hero)}
+.bubble button{display:block;margin-top:8px}
+.chips,.row{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-radius:99px}
+.ask{display:flex;gap:8px;border:1px solid var(--line);border-radius:16px;padding:7px}
+.ask input{flex:1;min-width:0;border:0;background:transparent;padding:8px}
+.ask button,.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}.panel h2{margin:0}
+.btn{display:block;text-align:center}
+label{display:flex;flex-direction:column}input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.muted{color:var(--muted);font-size:.9rem}.center{text-align:center}
+ol{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+ol li{counter-increment:s;display:flex;gap:12px}
+ol li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:760px){.main{margin:0}#menu{display:block}aside{display:none}.open aside{display:flex}}
+@media(min-width:761px){#shade{display:none}}
+/* chat-first home */
+[data-view=home],[data-view=home] .chat,[data-view=home] .cbody,[data-view=home] .chips{min-width:0;max-width:100%}
+[data-view=home] .chips{width:100%}
+main>.wrap{min-width:0}
+[data-view=home] .chat{margin:0;display:flex;flex-direction:column;height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:420px}
+[data-view=home] .cbody{flex:1;min-height:0}
+[data-view=home] #log{flex:1;max-height:none;min-height:0}
+[data-view=home] .chips{flex-wrap:nowrap;overflow-x:auto;flex:none}
+.chips button{flex:none}
+.bubble{flex:none}.bubble>*+*{margin-top:8px}.bubble .btn,.bubble>button{display:block;width:100%}
+main:has([data-view=home]:not([hidden]))>.wrap>p.center{display:none}
+</style>
+<div id="app" dir="rtl" lang="ar">
+<aside id="side">
+<div class="logo"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M8 12h1M15 12h1M10 15h4"/></svg></i><span data-t="brand"></span></div><p data-t="uni"></p>
+<button class="new" id="new" data-t="newChat"></button>
+<h3 data-t="ws"></h3>
+<button class="nav" data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4z"/></svg><span data-t="assistant"></span></button>
+<h3 data-t="explore"></h3>
+<button class="nav" data-go="calendar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15h2M14 15h2"/></svg><span data-t="topCal"></span></button>
+<button class="nav" data-go="plans"><span aria-hidden="true">▤</span><span data-t="plans"></span></button>
+<button class="nav" data-go="advisor"><span aria-hidden="true">✉</span><span data-t="adv"></span></button>
+<button class="nav" data-go="registration"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg><span data-t="reg"></span></button>
+<button class="nav" data-go="services"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3M4 14h3v5H5a1 1 0 01-1-1zm16 0h-3v5h2a1 1 0 001-1zM18 19c0 2-3 2-5 2"/></svg><span data-t="serv"></span></button>
+<button class="nav" data-go="volunteer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z"/></svg><span data-t="vol"></span></button>
+<button class="nav" data-go="clubs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-8 12-8 12 0M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg><span data-t="clubs"></span></button>
+<button class="nav" data-go="about"><span aria-hidden="true">ⓘ</span><span data-t="about"></span></button>
+<footer data-t="foot"></footer>
+</aside>
+<button id="shade" hidden aria-label="close"></button>
+<div class="main">
+<header><button id="menu" aria-label="menu" aria-controls="side">☰</button><strong data-t="space"></strong><button id="lang"></button></header>
+<main><div class="wrap">
+<section data-view="home" class="wrap">
+<div class="chat" id="chat"><div class="chead"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M8 12h1M15 12h1M10 15h4"/></svg></i><b data-t="chatT"></b></div><div class="cbody"><div id="log" aria-live="polite"></div>
+<div class="chips"><button data-q="q8" data-t="q8"></button><button data-q="q9" data-t="q9"></button><button data-q="q6" data-t="q6"></button><button data-q="q1" data-t="q1"></button><button data-q="q2" data-t="q2"></button><button data-q="q3" data-t="q3"></button><button data-q="q7" data-t="q7"></button><button data-q="q4" data-t="q4"></button><button data-q="q5" data-t="q5"></button></div>
+<form class="ask" id="ask"><input id="q" autocomplete="off"><button id="send" aria-label="send"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 11l7 3 3 7zM10 14l5-5"/></svg></button></form>
+<p class="muted" data-t="auto"></p></div></div>
+</section>
+<section data-view="registration" class="panel wrap" hidden><h2 data-t="reg"></h2><p data-t="regP"></p><a class="btn primary" target="_blank" rel="noopener" href="https://myut.ut.edu.sa/" data-t="portal"></a><a class="btn" target="_blank" rel="noopener" href="https://www.ut.edu.sa/en/deanship-of-admission-and-registration" data-t="dar"></a></section>
+<section data-view="services" class="panel wrap" hidden><h2 data-t="serv"></h2><button data-go="advisor" data-t="adv"></button><button data-go="volunteer" data-t="vol"></button><button data-go="clubs" data-t="clubs"></button><a class="btn" target="_blank" rel="noopener" href="https://www.ut.edu.sa/contact-us/contact-university" data-t="clubC"></a></section>
+<section data-view="calendar" class="panel wrap" hidden>
+<h2 data-t="cal"></h2><p data-t="calP"></p>
+<a class="btn primary" target="_blank" rel="noopener" href="https://myut.ut.edu.sa/ut/ui/guest/academic_calendar/index/academicCalendarIndex.faces" data-t="calA"></a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.ut.edu.sa/study-university/academic-calendar" data-t="calB"></a>
+</section>
+
+<section data-view="plans" class="panel wrap" hidden>
+<h2 data-t="plans"></h2><p data-t="plansP"></p>
+<a class="btn primary" target="_blank" rel="noopener" href="https://myut.ut.edu.sa/ut/ui/guest/major_plans/index/facultiesMajorsIndex.faces" data-t="plansA"></a>
+</section>
+
+<section data-view="advisor" class="panel wrap" hidden>
+<h2 data-t="adv"></h2><p data-t="advP"></p>
+<a class="btn" target="_blank" rel="noopener" href="https://myut.ut.edu.sa/" data-t="portal"></a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.ut.edu.sa/about-ut/who-we-are/faculty-members" data-t="faculty"></a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.ut.edu.sa/sites/default/files/2025-06/DL.pdf" data-t="guide"></a>
+<label><span data-t="to"></span><input id="to" type="email" dir="ltr"></label>
+<label><span data-t="sub"></span><input id="sub"></label>
+<label><span data-t="msg"></span><textarea id="msg" rows="5"></textarea></label>
+<div class="row"><button class="primary" id="copy" data-t="copy"></button><button id="mail" data-t="mail"></button></div>
+<p class="muted" id="status" role="status"></p>
+</section>
+
+<section data-view="volunteer" class="panel wrap" hidden>
+<h2 data-t="vol"></h2><p data-t="volP"></p>
+<ol><li><span data-t="v1"></span></li><li><span data-t="v2"></span></li><li><span data-t="v3"></span></li><li><span data-t="v4"></span></li><li><span data-t="v5"></span></li></ol>
+<a class="btn primary" target="_blank" rel="noopener" href="https://nvg.gov.sa/" data-t="volA"></a>
+<p class="muted" data-t="volN"></p>
+</section>
+
+<section data-view="clubs" class="panel wrap" hidden>
+<h2 data-t="clubs"></h2><p data-t="clubP"></p>
+<ol><li><span data-t="c1"></span></li><li><span data-t="c2"></span></li><li><span data-t="c3"></span></li></ol>
+<a class="btn primary" target="_blank" rel="noopener" href="https://www.ut.edu.sa/campus-life/student-clubs" data-t="clubA"></a>
+<a class="btn" target="_blank" rel="noopener" href="https://x.com/dsa_ut" data-t="clubB"></a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.ut.edu.sa/contact-us/contact-university" data-t="clubC"></a>
+<details><summary data-t="more"></summary><p data-t="moreP"></p></details>
+</section>
+
+<section data-view="about" class="panel wrap" hidden><h2 data-t="about"></h2><p data-t="abP"></p><p class="muted" data-t="abN"></p></section>
+<p class="muted center" data-t="note"></p>
+</div></main>
+</div>
+</div>
+<script>
+
+const T={
+ar:{"vol": "العمل التطوعي", "volS": "طريقة التسجيل في المنصة الوطنية", "volP": "التسجيل في المنصة الوطنية للعمل التطوعي والانضمام لفرصة:", "v1": "ادخل منصة العمل التطوعي وسجّل الدخول عن طريق «نفاذ».", "v2": "تأكد من بياناتك وأكمل ملفك إذا طلبت المنصة.", "v3": "ابحث عن فرصة، وحدد المنطقة (تبوك) والمدينة والمجال، أو اختر العمل عن بُعد.", "v4": "اقرأ تفاصيل الفرصة: الجهة والتواريخ والمهام والمقاعد، ثم اختر الفترة وقدّم طلب الانضمام.", "v5": "تابع حالة طلبك من قسم الدعوات والطلبات.", "volA": "فتح منصة العمل التطوعي", "volN": "شاشات المنصة قد تتغير، فاتبع التعليمات الظاهرة فيها.", "clubs": "الأندية التطوعية", "clubsS": "نادي العمل التطوعي بالجامعة", "clubP": "موقع الجامعة يذكر «نادي العمل التطوعي» ضمن الأندية الطلابية، ويذكر برنامج «رواد العطاء لتأهيل الفرق التطوعية». طريقة الانضمام غير منشورة في صفحة الأندية، وهذي خطوات مقترحة:", "c1": "تابع حساب عمادة شؤون الطلاب لمعرفة إعلانات التسجيل.", "c2": "اسأل العمادة عن طريقة الانضمام لنادي العمل التطوعي وشروطه.", "c3": "اسأل عن طريقة تسجيل ساعاتك التطوعية في المنصة.", "clubA": "صفحة الأندية الطلابية", "clubB": "حساب عمادة شؤون الطلاب في X", "clubC": "التواصل مع الجامعة", "more": "أندية أخرى في الجامعة", "moreP": "الثقافة والفنون، عشائر الجوالة، الرياضي، نزاهة، تطوير الألعاب، البحث العلمي، فنار للموهوبين، الطلبة الدوليين، وميض القرائي، إضافة إلى أندية الكليات والفروع.",brand:"دليل",home:"الرئيسية",uni:"دليل طلابي لجامعة تبوك",hi:"أهلًا، أنا دليل",intro:"دليلك للمواعيد الأكاديمية والتسجيل وخدمات الجامعة.",cal:"العام الدراسي",calS:"مواعيد الفصول والتسجيل والاختبارات",plans:"خطة تخصصي",plansS:"المقررات والساعات حسب التخصص",adv:"مرشدي الأكاديمي",advS:"طريقة معرفة المرشد ومراسلته",calP:"افتح البوابة، ثم اختر الدرجة العلمية والفصل.",calA:"التقويم في البوابة",calB:"التقاويم على موقع الجامعة",plansP:"اختر مقرك وتخصصك، ثم طابق مسار الخطة ونسختها مع سجلك الأكاديمي.",plansA:"الخطط الدراسية في البوابة",advP:"افتح جدولك في بوابة الطالب لمعرفة اسم مرشدك، ثم ابحث عنه في دليل أعضاء هيئة التدريس. إذا ما لقيت بريده، اطلبه من قسمك.",portal:"البوابة الأكاديمية",faculty:"دليل أعضاء هيئة التدريس",guide:"دليل الطالب الأكاديمي",to:"بريد المرشد",sub:"الموضوع",msg:"الرسالة",copy:"نسخ الرسالة",mail:"فتح في البريد",subV:"استفسار أكاديمي",msgV:"السلام عليكم،\nأرغب في الاستفسار عن:\n",copied:"تم نسخ الرسالة. الصقها في بريدك الجامعي.",fail:"حددت لك النص، انسخه يدويًا.",need:"اكتب بريد المرشد بشكل صحيح.",tried:"إذا ما انفتح تطبيق البريد، انسخ الرسالة.",note:"دليل مستقل وغير رسمي، لا يمثل جامعة تبوك. لا تشارك رقمك الجامعي أو كلمة المرور.",other:"English"},
+en:{"vol": "Volunteering", "volS": "Join the national platform", "volP": "How to register on the National Volunteer Platform and join an opportunity:", "v1": "Open the volunteer platform and sign in with Nafath.", "v2": "Check your details and complete your profile if asked.", "v3": "Search for an opportunity by region (Tabuk), city and field, or choose remote work.", "v4": "Read the host, dates, tasks and seats, then pick a period and send a join request.", "v5": "Track your request under invitations and requests.", "volA": "Open the volunteer platform", "volN": "Platform screens can change, so follow the instructions shown there.", "clubs": "Volunteer clubs", "clubsS": "The university’s volunteer club", "clubP": "The university website lists a Volunteer Work Club among its student clubs, and mentions the “Rowad Al-Ataa” program for preparing volunteer teams. The clubs page does not say how to join, so these are suggested steps:", "c1": "Follow the Deanship of Student Affairs for registration announcements.", "c2": "Ask the deanship how to join the Volunteer Work Club and what it requires.", "c3": "Ask how your volunteer hours get recorded on the platform.", "clubA": "Student clubs page", "clubB": "Student Affairs on X", "clubC": "Contact the university", "more": "Other university clubs", "moreP": "Culture and Arts, Scouts, Sports, Integrity, Game Development, Scientific Research, Fanar for the Gifted, International Students, Wameed Reading, plus college and branch clubs.",brand:"Dalil",home:"Home",uni:"University of Tabuk student guide",hi:"Hi, I’m Dalil",intro:"Your guide to academic dates, registration and campus services.",cal:"Academic year",calS:"Term, registration and exam dates",plans:"My study plan",plansS:"Courses and credit hours by major",adv:"My academic advisor",advS:"Find your advisor and write to them",calP:"Open the portal, then choose your degree and term.",calA:"Calendar in the portal",calB:"Calendars on the university website",plansP:"Choose your campus and major, then match the plan track and version with your academic record.",plansA:"Study plans in the portal",advP:"Open your schedule in the student portal to see your advisor’s name, then search the faculty directory. If their email is missing, ask your department.",portal:"Academic portal",faculty:"Faculty directory",guide:"Academic student guide (PDF)",to:"Advisor’s email",sub:"Subject",msg:"Message",copy:"Copy message",mail:"Open in email",subV:"Academic question",msgV:"Hello,\nI would like to ask about:\n",copied:"Message copied. Paste it into your university email.",fail:"The text is selected. Copy it manually.",need:"Enter a valid advisor email.",tried:"If your email app did not open, copy the message.",note:"Independent, unofficial guide. Not affiliated with the University of Tabuk. Never share your student ID or password.",other:"العربية"}};
+Object.assign(T.ar,{q4:'كيف أتطوع؟',q5:'الأندية التطوعية',draft:'اكتب رسالة للمرشد'});
+Object.assign(T.en,{q4:'How do I volunteer?',q5:'Volunteer clubs',draft:'Write to my advisor'});
+Object.assign(T.ar,{"newChat": "＋ محادثة جديدة", "ws": "مساحة العمل", "assistant": "المساعد الطلابي", "explore": "استكشف المواضيع", "topCal": "التقويم الأكاديمي", "reg": "التسجيل", "serv": "خدمات الطلاب", "foot": "دليل طلابي مستقل · مصادر جامعة تبوك", "space": "مساحة الطالب", "eyebrow": "جامعة تبوك", "intro": "اسأل عن المواعيد والمقررات وخدمات الطلاب، مع روابط من جامعة تبوك.", "tools": "خدماتي الأكاديمية", "exploreT": "استكشف موضوعًا", "chatT": "المحادثة مع دليل", "welcome": "أهلًا بك! وش تبحث عنه في جامعة تبوك؟", "q1": "متى الاختبارات النهائية؟", "q2": "كيف أضيف مادة؟", "q3": "التحويل الخارجي", "ph": "اسأل عن خدمات الطلاب…", "auto": "ردود آلية جاهزة توجهك للصفحة المناسبة، وليست ذكاءً اصطناعيًا.", "open": "فتح الصفحة", "regP": "الحذف والإضافة والتسجيل تتم من البوابة الأكاديمية. راجع مواعيدها في التقويم الجامعي قبل البدء.", "dar": "عمادة القبول والتسجيل", "a_cal": "مواعيد الاختبارات في التقويم الجامعي. افتحه واختر درجتك والفصل.", "a_reg": "إضافة المواد تتم من البوابة الأكاديمية خلال فترة الحذف والإضافة.", "a_tr": "شروط ومواعيد التحويل الخارجي تعلنها عمادة القبول والتسجيل.", "a_pl": "تلقى المقررات والساعات في الخطط الدراسية.", "a_ad": "هنا طريقة معرفة مرشدك ومراسلته.", "a_vo": "هنا خطوات التسجيل في منصة العمل التطوعي.", "a_cl": "هنا معلومات نادي العمل التطوعي.", "a_no": "ما عندي جواب جاهز لهذا. جرّب خدمات الطلاب أو تواصل مع الجامعة.", "hi": "أهلًا، أنا دليل.", "plans": "الخطط الدراسية", "adv": "تواصل مع مرشدي"});
+Object.assign(T.en,{"newChat": "＋ New chat", "ws": "Workspace", "assistant": "Student assistant", "explore": "Explore topics", "topCal": "Academic calendar", "reg": "Registration", "serv": "Student services", "foot": "Independent student guide · University of Tabuk sources", "space": "Student workspace", "eyebrow": "UNIVERSITY OF TABUK", "intro": "Ask about dates, courses, and student services, with links from the University of Tabuk.", "tools": "Academic tools", "exploreT": "Explore a topic", "chatT": "Chat with Dalil", "welcome": "Welcome! What can I help you find at the University of Tabuk?", "q1": "When are final exams?", "q2": "How do I add a class?", "q3": "External transfer", "ph": "Ask a student services question…", "auto": "Preset automatic replies that point you to the right page. This is not AI.", "open": "Open page", "regP": "Registration and add/drop are done in the academic portal. Check the dates in the academic calendar first.", "dar": "Admission and Registration Deanship", "a_cal": "Exam dates are in the academic calendar. Open it and choose your degree and term.", "a_reg": "Add classes in the academic portal during the add/drop period.", "a_tr": "The Admission and Registration Deanship announces external transfer rules and dates.", "a_pl": "Courses and credit hours are in the study plans.", "a_ad": "Here is how to find and contact your advisor.", "a_vo": "Here are the steps for the volunteer platform.", "a_cl": "Here is the Volunteer Work Club information.", "a_no": "I have no preset answer for that. Try Student services or contact the university.", "cal": "Academic year", "plans": "Study plans", "adv": "Contact my advisor", "hi": "Hi, I’m Dalil."});
+Object.assign(T.ar,{q2:'الحذف والإضافة',q3:'مواعيد التحويل',q6:'مواعيد التسجيل',q7:'مواعيد التدريب'});
+Object.assign(T.en,{q2:'Add/drop dates',q3:'Transfer dates',q6:'Registration dates',q7:'Training dates'});
+/* DATES: add [from, to] as 'YYYY-MM-DD' from the official calendar. Empty list = not added yet. */
+const DATES={
+ reg:{ar:'التسجيل',en:'Registration',re:/تسجيل|regist/i,items:[]},
+ drop:{ar:'الحذف والإضافة',en:'Add/drop',re:/حذف|[إا]ضاف|[أا]ضيف|add|drop/i,items:[]},
+ move:{ar:'التحويل',en:'Transfer',re:/تحويل|نقل|transfer/i,items:[
+  {ar:'التحويل الداخلي (للفصل الأول 1448)',en:'Internal transfer (first semester 1448)',from:'2026-07-12',to:'2026-07-14'},
+  {ar:'التحويل الخارجي إلى جامعة تبوك (ضمن تقويم صيف 1447)',en:'External transfer into UT (summer 1447 calendar)',from:'2026-07-26',to:'2026-07-30'}]},
+ train:{ar:'التدريب',en:'Training',re:/تدريب|training|intern|co-?op/i,items:[]}
+};
+const TERM=[{"ar": "تأجيل الدراسة", "en": "Study postponement", "g": "", "from": "2026-08-16", "to": "2026-08-27"}, {"ar": "الفرص الإضافية وإعادة القيد", "en": "Extra chances and re-enrollment", "g": "", "from": "2026-08-16", "to": "2026-08-19"}, {"ar": "تسجيل الزيارة من وإلى جامعة تبوك", "en": "Visiting-student registration", "g": "", "from": "2026-08-16", "to": "2026-08-20"}, {"ar": "الانسحاب الأكاديمي من الجامعة", "en": "Academic withdrawal from the university", "g": "wd", "from": "2026-08-17", "to": "2026-12-10"}, {"ar": "الإعفاء من المقررات", "en": "Course exemption", "g": "", "from": "2026-08-17", "to": "2026-10-29"}, {"ar": "إدخال تعديل الدرجات", "en": "Grade change entry", "g": "", "from": "2026-08-18", "to": "2026-08-26"}, {"ar": "الدراسة (من بدايتها إلى نهايتها)", "en": "Study period", "g": "", "from": "2026-08-23", "to": "2027-01-07"}, {"ar": "رصد الغياب", "en": "Absence recording", "g": "", "from": "2026-08-23", "to": "2026-12-10"}, {"ar": "انتهاء الاختبارات البديلة", "en": "Alternative exams end", "g": "", "from": "2026-08-26", "to": "2026-08-26"}, {"ar": "تنفيذ الانقطاع عن الدراسة", "en": "Discontinuation takes effect", "g": "", "from": "2026-09-03", "to": "2026-09-03"}, {"ar": "الاعتذار عن الفصل أو المقرر", "en": "Apology for a term or course", "g": "wd", "from": "2026-09-13", "to": "2026-12-09"}, {"ar": "إجازة اليوم الوطني", "en": "National Day holiday", "g": "", "from": "2026-09-23", "to": "2026-09-24"}, {"ar": "اختبارات الدوري الأول", "en": "First periodic exams", "g": "mid", "from": "2026-09-27", "to": "2026-10-08"}, {"ar": "اختبارات الدوري الثاني", "en": "Second periodic exams", "g": "mid", "from": "2026-11-01", "to": "2026-11-12"}, {"ar": "إجازة الخريف", "en": "Autumn break", "g": "", "from": "2026-11-22", "to": "2026-11-26"}, {"ar": "الاختبارات النهائية", "en": "Final exams", "g": "final", "from": "2026-12-13", "to": "2027-01-07"}, {"ar": "الانسحاب الأكاديمي برسوب", "en": "Withdrawal with fail", "g": "wd", "from": "2026-12-13", "to": "2027-01-06"}, {"ar": "إجازة نهاية الفصل الأول", "en": "End of semester break", "g": "", "from": "2027-01-10", "to": "2027-01-14"}];
+const term=g=>TERM.filter(i=>!g||i.g===g);
+Object.assign(DATES,{
+ final:{ar:'الاختبارات النهائية',en:'Final exams',re:/نهائي|final/i,items:term('final')},
+ mid:{ar:'الاختبارات الدورية',en:'Periodic exams',re:/دوري|midterm|periodic/i,items:term('mid')},
+ wd:{ar:'الانسحاب والاعتذار',en:'Withdrawal and apology',re:/انسحاب|[أا]نسحب|اعتذ|[أا]عتذر|withdraw|apolog/i,items:term('wd')},
+ cal:{ar:'تقويم الفصل الأول 1448',en:'First semester 1448 calendar',re:/تقويم|اختبار|[إا]جازة|دراسة|calendar|exam|holiday|break|stud(y|ies) (start|end)/i,items:term('')}
+});
+Object.assign(T.ar,{q8:'التقويم كامل',q9:'الانسحاب والاعتذار'});
+Object.assign(T.en,{q8:'Full calendar',q9:'Withdrawal dates'});
+function dates(k){
+  const x=DATES[k],a=lang==='ar',d=document.createElement('div');d.className='bubble';
+  const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;d.append(e);return e};
+  const f=s=>new Date(s+'T12:00:00').toLocaleDateString(a?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Riyadh'});
+  add('b',x[lang]);
+  const fh=s=>new Date(s+'T12:00:00').toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+  for(const i of x.items){
+    const st=today>i.to?(a?'منتهية':'Ended'):today<i.from?(a?'قادمة':'Upcoming'):(a?'جارية':'Open now');
+    const when=i.from===i.to?f(i.from):f(i.from)+' – '+f(i.to);
+    const p=add('p',(today>i.to?'✖ ':today<i.from?'◷ ':'● ')+i[lang]+' ('+st+')\n'+when+(a?'\n'+(i.from===i.to?fh(i.from):fh(i.from)+' – '+fh(i.to)):''));
+    p.style.whiteSpace='pre-line';if(today>i.to)p.style.opacity='.65';
+  }
+  if(!x.items.some(i=>i.to>=today)) add('p',['reg','drop','train','move'].includes(k)?(a?'تقويم الفصل الأول 1448 ما يذكر مواعيد قادمة لهذا. تأكد من البوابة أو من العمادة.':'The first semester 1448 calendar lists no upcoming dates for this. Check the portal or the deanship.'):(a?'انتهت هذه المواعيد.':'These dates have ended.'));
+  if(!['move','reg','drop','train'].includes(k)) add('p',a?'المصدر: تقويم عمادة القبول والتسجيل للفصل الأول 1448.':'Source: Deanship of Admission and Registration calendar, first semester 1448.').className='muted';
+  const l=add('a',a?'التقويم في البوابة':'Portal calendar');l.className='btn';l.target='_blank';l.rel='noopener';
+  l.href='https://myut.ut.edu.sa/ut/ui/guest/academic_calendar/index/academicCalendarIndex.faces';
+  $('log').append(d);$('log').scrollTop=d.offsetTop-$('log').offsetTop-60;
+}
+Object.assign(T.ar,{"about": "عن دليل", "a_ab": "تعرّف على دليل:", "abP": "دليل موقع طلابي مستقل يساعد طلاب وطالبات جامعة تبوك يوصلون بسرعة للتقويم الجامعي والخطط الدراسية والإرشاد الأكاديمي والعمل التطوعي.", "abN": "الموقع غير رسمي ولا يمثل جامعة تبوك، وردوده جاهزة وليست ذكاءً اصطناعيًا. للمعلومات المعتمدة ارجع لمصادر الجامعة."});
+Object.assign(T.en,{"about": "About", "a_ab": "About Dalil:", "abP": "Dalil is an independent student site that helps University of Tabuk students quickly reach the academic calendar, study plans, academic advising and volunteering.", "abN": "It is unofficial and not affiliated with the University of Tabuk. Replies are preset, not AI. Check university sources for authoritative information."});
+const $=id=>document.getElementById(id);
+let lang='ar';
+try{if(localStorage.getItem('lang')==='en')lang='en'}catch(e){}
+function setLang(l){
+  const old=T[lang];lang=l;const t=T[l];
+  $('app').lang=l;$('app').dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  $('lang').textContent=t.other;$('q').placeholder=t.ph;$('q').setAttribute('aria-label',t.ph);reset();$('status').textContent='';
+  for(const [id,k] of [['sub','subV'],['msg','msgV']]) if(!$(id).value||$(id).value===old[k]) $(id).value=t[k];
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+function drawer(o){$('app').classList.toggle('open',o);$('shade').hidden=!o;$('menu').setAttribute('aria-expanded',o)}
+function go(v){
+  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+  document.querySelectorAll('aside [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
+  drawer(false);scrollTo(0,0);
+}
+function say(text,me,view){
+  const d=document.createElement('div');d.className='bubble'+(me?' me':'');
+  const p=document.createElement('p');p.textContent=text;d.append(p);
+  if(view){
+    const c=document.querySelector('[data-view="'+view+'"]').cloneNode(true);
+    c.querySelectorAll('h2,label,.row,[role=status]').forEach(e=>e.remove());
+    c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+    c.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>ask(e.textContent,e.dataset.go));
+    d.append(...c.children);
+    if(view==='advisor'){const m=document.createElement('button');m.textContent=T[lang].draft;m.onclick=()=>go('advisor');d.append(m)}
+  }
+  $('log').append(d);
+  $('log').scrollTop=me||!view?$('log').scrollHeight:d.offsetTop-$('log').offsetTop-60;
+}
+function reset(){$('log').textContent='';say(T[lang].welcome)}
+const R=[[/عن دليل|من نحن|about dalil/i,'a_ab','about'],[/تحويل|transfer/i,'a_tr','registration'],[/اختبار|تقويم|موعد|متى|exam|calendar|date/i,'a_cal','calendar'],[/ماد|مقرر.*(ضيف|حذف)|تسجيل المواد|حذف|add|drop|class|regist/i,'a_reg','registration'],[/مرشد|advisor/i,'a_ad','advisor'],[/خطة|خطط|مقرر|ساعات|plan|course|credit/i,'a_pl','plans'],[/نادي|أندية|اندية|club/i,'a_cl','clubs'],[/تطوع|volunt/i,'a_vo','volunteer']];
+function ask(q,v){say(q,true);const k=v?(v==='calendar'&&'cal'):['drop','move','train','wd','final','mid','reg','cal'].find(k=>DATES[k].re.test(q));if(k)return dates(k);const r=v?R.find(x=>x[2]===v):R.find(x=>x[0].test(q));say(T[lang][r?r[1]:'a_no'],false,v||(r?r[2]:'services'))}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const v=b.dataset.go;if(v==='home')return go(v);go('home');ask(b.querySelector('[data-t]')?.textContent||b.textContent,v)});
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(T[lang][b.dataset.q]));
+$('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q){ask(q);$('q').value=''}};
+$('menu').onclick=()=>drawer(true);$('shade').onclick=()=>drawer(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
+$('new').onclick=()=>{reset();go('home');$('chat').scrollIntoView()};
+$('lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('msg').value);$('status').textContent=T[lang].copied}
+  catch(e){$('msg').select();$('status').textContent=T[lang].fail}
+};
+$('mail').onclick=()=>{
+  if(!$('to').value||!$('to').checkValidity()){$('status').textContent=T[lang].need;return}
+  $('status').textContent=T[lang].tried;
+  location.href='mailto:'+encodeURIComponent($('to').value).replace('%40','@')+'?subject='+encodeURIComponent($('sub').value)+'&body='+encodeURIComponent($('msg').value);
+};
+setLang(lang);go('home');
+</script>
+</body>
+</html>
